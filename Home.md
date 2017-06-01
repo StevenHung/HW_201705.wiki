@@ -3,7 +3,7 @@
   * 設定iReport與資料庫的連線
 
 #### 匯入JDBC Driver
-  工具 -> 選項 -> Classpath -> Add JAR -> 選取相關Driver的jar檔匯入
+  工具 -> 選項 -> Classpath -> Add JAR -> 選取相關Driver的jar檔匯入<br/>
 ![](https://raw.githubusercontent.com/StevenHung/HW_20170503/master/img/iReport_Classpath.png)
 
 #### 設定iReport與資料庫的連線
@@ -74,29 +74,80 @@ INSERT INTO employee (employee_Id, company_Id, chinese_Name, english_Name, exten
 </pre>
 
 ## 編輯與執行iReport檔案
-#### Parameters
+#### 新增Parameters<br/>
 Parameters通常是從外部傳入的一些參數，可以用在報表的標題字串、或是SQL中的查詢字串......等等，每個Parameters對應的類型也是一個Java類別。<br/>
-**新增Parameters**<br/>
-![](https://raw.githubusercontent.com/StevenHung/HW_20170503/master/img/iReport_design1.png)
-![](https://raw.githubusercontent.com/StevenHung/HW_20170503/master/img/iReport_design4.png)
+![](https://raw.githubusercontent.com/StevenHung/HW_20170503/master/img/iReport_design1.png)![](https://raw.githubusercontent.com/StevenHung/HW_20170503/master/img/iReport_design4.png)<br/>
 Parameters可由java傳入，在此暫時先設定Default Value寫死；部分參數會拿來做SQL查詢條件，因此請務必設定相同。
-$P{company}:   Parameter Class=java.lang.String<br/>
-               Default Value Expression = 'SL科技'<br/>
-$P{companyId}: Parameter Class=java.lang.Integer<br/>
-               Default Value Expression = 1<br/>
-$P{uniformNo}: Parameter Class=java.lang.Integer<br/>
-               Default Value Expression = '80xxxx37'<br/>
-$P{address}:   Parameter Class=java.lang.String<br/>
-               Default Value Expression = '北市中正區XX路51號7樓之11'<br/>
-$P{company}:   Parameter Class=java.lang.String<br/>
-               Default Value Expression = 'SL科技'<br/>
-$P{telephone}: Parameter Class=java.lang.String<br/>
-               Default Value Expression = '(02)2311xx12'<br/>
-$P{fax}:       Parameter Class=java.lang.String<br/>
-               Default Value Expression = '(02)2311xx27'<br/>
+* $P{company}:   
+Parameter Class=java.lang.String<br/>
+Default Value Expression = 'SL科技'<br/>
+* $P{companyId}: 
+Parameter Class=java.lang.Integer<br/>
+Default Value Expression = 1<br/>
+* $P{uniformNo}: 
+Parameter Class=java.lang.Integer<br/>
+Default Value Expression = '80xxxx37'<br/>
+* $P{address}:   
+Parameter Class=java.lang.String<br/>
+Default Value Expression = '北市中正區XX路51號7樓之11'<br/>
+* $P{company}:   
+Parameter Class=java.lang.String<br/>
+Default Value Expression = 'SL科技'<br/>
+* $P{telephone}: 
+Parameter Class=java.lang.String<br/>
+Default Value Expression = '(02)2311xx12'<br/>
+* $P{fax}:
+Parameter Class=java.lang.String<br/>
+Default Value Expression = '(02)2311xx27'<br/>
 <br/>
+
+#### 設定SQL for Fields<br/>
+點選Report query按鈕 -> 輸入查詢條件的SQL -> 按下OK<br/>
+
+Report query按鈕 <br/>
+![](https://raw.githubusercontent.com/StevenHung/HW_20170503/master/img/iReport_query2.png)<br/>
+
+輸入查詢條件的SQL<br/>
+![](https://raw.githubusercontent.com/StevenHung/HW_20170503/master/img/iReport_query1.png)<br/>
+
+<pre>
+SELECT
+     EMPLOYEE."EMPLOYEE_ID" AS employeeId,
+     EMPLOYEE."COMPANY_ID" AS companyId,
+     EMPLOYEE."CHINESE_NAME" AS chineseName,
+     EMPLOYEE."ENGLISH_NAME" AS englishName,
+     EMPLOYEE."EXTENSION" AS extension,
+     EMPLOYEE."PHONE" AS phone,
+     EMPLOYEE."IS_LEAVE" AS isLeave,
+     EMPLOYEE."EMAIL" AS email
+FROM
+     "EMPLOYEE" EMPLOYEE
+WHERE
+     EMPLOYEE."COMPANY_ID" = $P{companyId}
+AND
+     EMPLOYEE."IS_LEAVE" = $P{isLeave}
+</pre>
+
+#### 新增Fields<br/>
+Fields名稱請務必與table欄位相同，否則需於Report query的SQL中對欄位設定As。
 ![](https://raw.githubusercontent.com/StevenHung/HW_20170503/master/img/iReport_design2.png)
-![](https://raw.githubusercontent.com/StevenHung/HW_20170503/master/img/iReport_design3.png)
+* $F{employeeId}:
+Field Class=java.math.BigDecimal<br/>
+* $F{companyId}:
+Field Class=java.math.BigDecimal<br/>
+* $F{chineseName}:
+Field Class=java.lang.String<br/>
+* $F{englishName}:
+Field Class=java.lang.String<br/>
+* $F{extension}:
+Field Class=java.lang.String<br/>
+* $F{phone}:
+Field Class=java.lang.String<br/>
+* $F{isLeave}:
+Field Class=java.lang.String<br/>
+
+#### 點選Prewiew查看結果<br/>
+![](https://raw.githubusercontent.com/StevenHung/HW_20170503/master/img/iReport_design3.png)<br/>
 
 ## iReport區塊特性說明
 * Title：只會在整個檔案的第一頁最上方出現。
@@ -108,18 +159,3 @@ $P{fax}:       Parameter Class=java.lang.String<br/>
 * Last Page Footer：與PageFooter相同, 若有定義時, 會在最後一頁取代PageFooter。
 * Summary：顯示在最後一頁之後。
 * Background：顯式於每一頁背景底層。
-
-## JasperReport 簡介
-JasperReport是一個用Java開發的開源的程式庫，使用者能夠透過它，利用Java語言來開發具有報表功能的程式。
-
-### 基本物件
-* #### jrxml：report樣式定義檔
-  可透過iReport設計產生。
-* #### JasperDesign : report樣式定義物件
-  利用JRXmlLoader.load, 將jrxml讀入。<br>
-  利用Jasper相關的API產生。
-* #### JasperPrint : 放入資料後準備進行輸出的物件
-  利用JasperFillManager.fillReport, 將report物件與相關動態參數讀入。
-
-
-
