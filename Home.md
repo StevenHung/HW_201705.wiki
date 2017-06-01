@@ -3,11 +3,21 @@
   * 設定iReport與資料庫的連線
 
 #### 匯入JDBC Driver
-  工具 -> 選項 -> Classpath -> Add JAR -> 選取相關Driver的jar檔
+  工具 -> 選項 -> Classpath -> Add JAR -> 選取相關Driver的jar檔匯入
+![](https://raw.githubusercontent.com/StevenHung/HW_20170503/master/img/iReport_Classpath.png)
+
 #### 設定iReport與資料庫的連線
   Report Datasources按鈕 -> New -> Database JDBC connection -> next -> 輸入相關連線資訊<br/>
-  
-  輸入相關連線資訊<br/>
+
+Report Datasources按鈕<br/>
+![](https://raw.githubusercontent.com/StevenHung/HW_20170503/master/img/iReport_Connections4.png)
+
+Database JDBC connection<br/>
+![](https://raw.githubusercontent.com/StevenHung/HW_20170503/master/img/iReport_Connections2.png)
+
+連線資訊<br/>
+![](https://raw.githubusercontent.com/StevenHung/HW_20170503/master/img/iReport_Connections3.png)
+
   Name：自訂的名稱，可隨便取。<br/>
   JDBC Driver：若JDBC Driver有成功匯入，欲選擇的Driver下拉選項的字會是黑的。<br/>
   JDBC URL：例如jdbc:oracle:thin:@localhost:1522:pla3<br/>
@@ -64,7 +74,13 @@ INSERT INTO employee (employee_Id, company_Id, chinese_Name, english_Name, exten
 </pre>
 
 ## 編輯與執行iReport檔案
-
+#### 新增Parameters
+Parameters通常是從外部傳入的一些參數，可以用在報表的標題字串、或是SQL中的查詢字串......等等，每個Parameters對應的類型也是一個Java類別。
+新增
+![](https://raw.githubusercontent.com/StevenHung/HW_20170503/master/img/iReport_design1.png)
+![](https://raw.githubusercontent.com/StevenHung/HW_20170503/master/img/iReport_design4.png)
+![](https://raw.githubusercontent.com/StevenHung/HW_20170503/master/img/iReport_design2.png)
+![](https://raw.githubusercontent.com/StevenHung/HW_20170503/master/img/iReport_design3.png)
 
 ## iReport區塊特性說明
 * Title：只會在整個檔案的第一頁最上方出現。
