@@ -1,0 +1,93 @@
+## 設定iReport資料庫連線
+  * 匯入JDBC Driver
+  * 設定iReport與資料庫的連線
+
+#### 匯入JDBC Driver
+  工具 -> 選項 -> Classpath -> Add JAR -> 選取相關Driver的jar檔
+#### 設定iReport與資料庫的連線
+  Report Datasources按鈕 -> New -> Database JDBC connection -> next -> 輸入相關連線資訊<br/>
+  
+  輸入相關連線資訊<br/>
+  Name：自訂的名稱，可隨便取。<br/>
+  JDBC Driver：若JDBC Driver有成功匯入，欲選擇的Driver下拉選項的字會是黑的。<br/>
+  JDBC URL：例如jdbc:oracle:thin:@localhost:1522:pla3<br/>
+  Username：資料庫的schema (ex:dbo)<br/>
+  Password：資料庫的密碼<br/>
+
+## 資料準備
+<pre>--公司資料
+CREATE TABLE company (
+  company_Id INT,
+  company varchar(200),
+  uniform_No varchar(100),
+  address varchar(200),
+  telephone varchar(50),
+  fax varchar(50)
+);
+
+INSERT INTO company (company_Id, uniform_No, company, address, telephone, fax) VALUES (1, '80xxxx37', 'SL科技', '北市中正區XX路51號7樓之11', '(02)2311xx12', '(02)2311xx27');
+INSERT INTO company (company_Id, uniform_No, company, address, telephone, fax) VALUES (2, '80xxxx38', 'ST科技', '北市中正區XX路51號7樓之12', '(02)2311xx32', '(02)2311xx32');
+
+--員工資料
+CREATE TABLE employee (
+  employee_Id INT,
+  company_Id INT,
+  chinese_Name varchar(100),
+  english_Name varchar(100),
+  extension varchar(50),
+  phone varchar(50),
+  email varchar(100),
+  is_Leave varchar(50)
+);
+
+INSERT INTO employee (employee_Id, company_Id, chinese_Name, english_Name, extension, phone, is_Leave, email) VALUES (1,   1, '李O貴', 'Gary',   '101', '0922xxxx98', 'N', 'gary@ooxx.com.tw');
+INSERT INTO employee (employee_Id, company_Id, chinese_Name, english_Name, extension, phone, is_Leave, email) VALUES (5,   1, '李O晟', 'Jack',   '201', '0918xxxx60', 'N', 'jack@ooxx.com.tw');
+INSERT INTO employee (employee_Id, company_Id, chinese_Name, english_Name, extension, phone, is_Leave, email) VALUES (17,  1, '范O煒', 'John',   '140', '0937xxxx36', 'N', 'john@ooxx.com.tw');
+INSERT INTO employee (employee_Id, company_Id, chinese_Name, english_Name, extension, phone, is_Leave, email) VALUES (28,  1, '劉O瑜', 'Naomi',  '122', '0921xxxx13', 'N', 'naomi.liu@ooxx.com.tw');
+INSERT INTO employee (employee_Id, company_Id, chinese_Name, english_Name, extension, phone, is_Leave, email) VALUES (33,  1, '何O宇', 'Matt',   '111', '0952xxxx30', 'N', 'matt.ho@ooxx.com.tw');
+INSERT INTO employee (employee_Id, company_Id, chinese_Name, english_Name, extension, phone, is_Leave, email) VALUES (37,  1, '林O葶', 'Stacey', '127', '0961xxxx80', 'N', 'matt.ho@ooxx.com.tw');
+INSERT INTO employee (employee_Id, company_Id, chinese_Name, english_Name, extension, phone, is_Leave, email) VALUES (54,  1, '徐O維', 'David',  ' ',   '0928xxxx92', 'N', 'david.hsu@ooxx.com.tw');
+INSERT INTO employee (employee_Id, company_Id, chinese_Name, english_Name, extension, phone, is_Leave, email) VALUES (60,  1, '劉O昇', 'Sam',    ' ',   '0928xxxx60', 'N', 'sam.liu@ooxx.com.tw');
+INSERT INTO employee (employee_Id, company_Id, chinese_Name, english_Name, extension, phone, is_Leave, email) VALUES (63,  1, '李O勳', 'Ken',    ' ',   '0963xxxx27', 'N', 'ken.lee@ooxx.com.tw');
+INSERT INTO employee (employee_Id, company_Id, chinese_Name, english_Name, extension, phone, is_Leave, email) VALUES (69,  1, '鍾O安', 'Ray',    ' ',   '0928xxxx19', 'N', 'ray.chung@ooxx.com.tw');
+INSERT INTO employee (employee_Id, company_Id, chinese_Name, english_Name, extension, phone, is_Leave, email) VALUES (76,  1, '方O馨', 'Vicky',  ' ',   '0926xxxx42', 'N', 'vicky.fang@ooxx.com.tw');
+INSERT INTO employee (employee_Id, company_Id, chinese_Name, english_Name, extension, phone, is_Leave, email) VALUES (78,  1, '蔡O璋', 'Chris',  ' ',   '0956xxxx40', 'N', 'chris.tsai@ooxx.com.tw');
+INSERT INTO employee (employee_Id, company_Id, chinese_Name, english_Name, extension, phone, is_Leave, email) VALUES (82,  1, '傅O棋', 'French', '139', '0952xxxx42', 'N', 'french.fu@ooxx.com.tw');
+INSERT INTO employee (employee_Id, company_Id, chinese_Name, english_Name, extension, phone, is_Leave, email) VALUES (83,  1, '盧O民', 'Joshua', '210', '0977xxxx03', 'Y', 'joshua.lu@ooxx.com.tw');
+INSERT INTO employee (employee_Id, company_Id, chinese_Name, english_Name, extension, phone, is_Leave, email) VALUES (85,  1, '林O逸', 'Toba',   ' ',   '0983xxxx02', 'N', 'toba.lin@ooxx.com.tw');
+INSERT INTO employee (employee_Id, company_Id, chinese_Name, english_Name, extension, phone, is_Leave, email) VALUES (86,  1, '黃O霖', 'Frank',  '131', '0939xxxx98', 'N', 'frank.huang@ooxx.com.tw');
+INSERT INTO employee (employee_Id, company_Id, chinese_Name, english_Name, extension, phone, is_Leave, email) VALUES (91,  1, '徐O絜', 'Sunny',  '133', '0936xxxx15', 'N', 'unny.hsu@ooxx.com.tw');
+INSERT INTO employee (employee_Id, company_Id, chinese_Name, english_Name, extension, phone, is_Leave, email) VALUES (94,  1, '劉O君', 'Ellie',  '205', '0985xxxx59', 'N', 'ellie.liu@ooxx.com.tw');
+INSERT INTO employee (employee_Id, company_Id, chinese_Name, english_Name, extension, phone, is_Leave, email) VALUES (101, 1, '黃O瑞', 'Bruce',  ' ',   '0926xxxx47', 'N', 'bruce.huang@ooxx.com.tw');
+INSERT INTO employee (employee_Id, company_Id, chinese_Name, english_Name, extension, phone, is_Leave, email) VALUES (103, 1, '陳O佳', 'Joyce',  ' ',   '0933xxxx83', 'N', 'joyce.chen@ooxx.com.tw');
+INSERT INTO employee (employee_Id, company_Id, chinese_Name, english_Name, extension, phone, is_Leave, email) VALUES (105, 1, '蔡O騰', 'Allen',  ' ',   '0952xxxx35', 'Y', 'allen.tsai@ooxx.com.tw');
+</pre>
+
+## 編輯與執行iReport檔案
+
+
+## iReport區塊特性說明
+* Title：只會在整個檔案的第一頁最上方出現。
+* Page Header：除了第一頁會在Title底下以外，其他頁面Page Header都會在最上面。
+* Column Header：顯示於每頁的Detail上。
+* Detail：明細清單。
+* Column Footer：顯示於每頁的Detail下。
+* Page Footer：顯式於每頁結尾。
+* Last Page Footer：與PageFooter相同, 若有定義時, 會在最後一頁取代PageFooter。
+* Summary：顯示在最後一頁之後。
+* Background：顯式於每一頁背景底層。
+
+## JasperReport 簡介
+JasperReport是一個用Java開發的開源的程式庫，使用者能夠透過它，利用Java語言來開發具有報表功能的程式。
+
+### 基本物件
+* #### jrxml：report樣式定義檔
+  可透過iReport設計產生。
+* #### JasperDesign : report樣式定義物件
+  利用JRXmlLoader.load, 將jrxml讀入。<br>
+  利用Jasper相關的API產生。
+* #### JasperPrint : 放入資料後準備進行輸出的物件
+  利用JasperFillManager.fillReport, 將report物件與相關動態參數讀入。
+
+
+
