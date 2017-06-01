@@ -74,11 +74,27 @@ INSERT INTO employee (employee_Id, company_Id, chinese_Name, english_Name, exten
 </pre>
 
 ## 編輯與執行iReport檔案
-#### 新增Parameters
-Parameters通常是從外部傳入的一些參數，可以用在報表的標題字串、或是SQL中的查詢字串......等等，每個Parameters對應的類型也是一個Java類別。
-新增
+#### Parameters
+Parameters通常是從外部傳入的一些參數，可以用在報表的標題字串、或是SQL中的查詢字串......等等，每個Parameters對應的類型也是一個Java類別。<br/>
+**新增Parameters**<br/>
 ![](https://raw.githubusercontent.com/StevenHung/HW_20170503/master/img/iReport_design1.png)
 ![](https://raw.githubusercontent.com/StevenHung/HW_20170503/master/img/iReport_design4.png)
+Parameters可由java傳入，在此暫時先設定Default Value寫死；部分參數會拿來做SQL查詢條件，因此請務必設定相同。
+$P{company}:   Parameter Class=java.lang.String<br/>
+               Default Value Expression = 'SL科技'<br/>
+$P{companyId}: Parameter Class=java.lang.Integer<br/>
+               Default Value Expression = 1<br/>
+$P{uniformNo}: Parameter Class=java.lang.Integer<br/>
+               Default Value Expression = '80xxxx37'<br/>
+$P{address}:   Parameter Class=java.lang.String<br/>
+               Default Value Expression = '北市中正區XX路51號7樓之11'<br/>
+$P{company}:   Parameter Class=java.lang.String<br/>
+               Default Value Expression = 'SL科技'<br/>
+$P{telephone}: Parameter Class=java.lang.String<br/>
+               Default Value Expression = '(02)2311xx12'<br/>
+$P{fax}:       Parameter Class=java.lang.String<br/>
+               Default Value Expression = '(02)2311xx27'<br/>
+<br/>
 ![](https://raw.githubusercontent.com/StevenHung/HW_20170503/master/img/iReport_design2.png)
 ![](https://raw.githubusercontent.com/StevenHung/HW_20170503/master/img/iReport_design3.png)
 
