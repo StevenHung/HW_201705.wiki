@@ -214,7 +214,7 @@ public class TestJasperReport {
 		TestJasperReport testApp = new TestJasperReport();
 		
 		// 依傳入的檔案位置，讀入jrxml
-		InputStream jrxml2 = new FileInputStream("C:/Users/admin/Desktop/SL/教育訓練/softleader-training-course-master/2016Q2/softleader-training-ireport/src/main/resources/jrxml/report2.jrxml");
+		InputStream jrxml2 = new FileInputStream("C:/SL/教育訓練與練習/report2.jrxml");
 		
 		// 將jrxml轉為JasperDesign
 		JasperDesign design2 = JRXmlLoader.load(jrxml2);
