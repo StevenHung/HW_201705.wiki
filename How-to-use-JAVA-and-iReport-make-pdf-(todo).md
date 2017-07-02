@@ -13,10 +13,10 @@ JasperReport是一個用Java開發的開源的程式庫，使用者能夠透過�
   利用JasperFillManager.fillReport, 將report物件與相關動態參數讀入。
 
 ### JasperReport 生命週期
-
+![](https://github.com/StevenHung/HW_201705/blob/master/img/iReportObjectLifeCycle.png)
 
 ### jrxml準備
-https://github.com/StevenHung/HW_201705/blob/master/iReportSrc/report2.jrxml
+原始檔位置： https://github.com/StevenHung/HW_201705/blob/master/iReportSrc/report2.jrxml
 
 ### Java Bean準備
 <pre hight = '30'>
