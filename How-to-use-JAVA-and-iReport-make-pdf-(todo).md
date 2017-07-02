@@ -16,4 +16,82 @@ JasperReport是一個用Java開發的開源的程式庫，使用者能夠透過�
 
 
 ### Java Bean準備
+<pre>
+import java.math.BigDecimal;
 
+/** 公司資料(物件) */
+public class Company {
+	
+	private BigDecimal companyId;
+	
+	private String company;
+	
+	private String uniformNo;
+	
+	private String address;
+	
+	private String telephone;
+	
+	private String fax;
+	
+	
+	public Company(BigDecimal companyId, String company, String uniformNo, String address, String telephone, String fax) {
+		super();
+		this.companyId = companyId;
+		this.company = company;
+		this.uniformNo = uniformNo;
+		this.address = address;
+		this.telephone = telephone;
+		this.fax = fax;
+
+	}
+
+	public BigDecimal getCompanyId() {
+		return companyId;
+	}
+
+	public void setCompanyId(BigDecimal companyId) {
+		this.companyId = companyId;
+	}
+
+	public String getCompany() {
+		return company;
+	}
+
+	public void setCompany(String company) {
+		this.company = company;
+	}
+
+	public String getUniformNo() {
+		return uniformNo;
+	}
+
+	public void setUniformNo(String uniformNo) {
+		this.uniformNo = uniformNo;
+	}
+
+	public String getAddress() {
+		return address;
+	}
+
+	public void setAddress(String address) {
+		this.address = address;
+	}
+
+	public String getTelephone() {
+		return telephone;
+	}
+
+	public void setTelephone(String telephone) {
+		this.telephone = telephone;
+	}
+
+	public String getFax() {
+		return fax;
+	}
+
+	public void setFax(String fax) {
+		this.fax = fax;
+	}
+}
+</pre>
