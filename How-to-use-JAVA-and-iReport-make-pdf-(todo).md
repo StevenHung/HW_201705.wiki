@@ -19,7 +19,7 @@ JasperReport是一個用Java開發的開源的程式庫，使用者能夠透過�
 <pre hight = '30'>
 import java.math.BigDecimal;
 
-/** 公司資料(物件) */
+/** 公司資料(Bean) */
 public class Company {
 	
 	private BigDecimal companyId;
@@ -86,6 +86,97 @@ public class Company {
 
 	public void setFax(String fax) {
 		this.fax = fax;
+	}
+}
+</pre>
+<pre>import java.math.BigDecimal;
+
+/** 員工資料(Bean) */
+public class Employee {
+	
+	private BigDecimal employeeId;
+	private BigDecimal companyId;
+	private String chineseName;
+	private String englishName;
+	private String extension;
+	private String phone;
+	private String email;
+	private String isLeave;
+	
+	public Employee(BigDecimal employeeId, BigDecimal companyId, String chineseName, String englishName, String extension, String phone, String email, String isLeave) {
+		super();
+		this.employeeId = employeeId;
+		this.companyId = companyId;
+		this.chineseName = chineseName;
+		this.englishName = englishName;
+		this.extension = extension;
+		this.phone = phone;
+		this.email = email;
+		this.isLeave = isLeave;
+	}
+
+	public BigDecimal getEmployeeId() {
+		return employeeId;
+	}
+
+	public void setEmployeeId(BigDecimal employeeId) {
+		this.employeeId = employeeId;
+	}
+
+	public BigDecimal getCompanyId() {
+		return companyId;
+	}
+
+	public void setCompanyId(BigDecimal companyId) {
+		this.companyId = companyId;
+	}
+
+	public String getChineseName() {
+		return chineseName;
+	}
+
+	public void setChineseName(String chineseName) {
+		this.chineseName = chineseName;
+	}
+
+	public String getEnglishName() {
+		return englishName;
+	}
+
+	public void setEnglishName(String englishName) {
+		this.englishName = englishName;
+	}
+
+	public String getExtension() {
+		return extension;
+	}
+
+	public void setExtension(String extension) {
+		this.extension = extension;
+	}
+
+	public String getPhone() {
+		return phone;
+	}
+
+	public void setPhone(String phone) {
+		this.phone = phone;
+	}
+
+	public String getEmail() {
+		return email;
+	}
+
+	public void setEmail(String email) {
+		this.email = email;
+	}
+
+	public String getIsLeave() {
+		return isLeave;
+	}
+
+	public void setIsLeave(String isLeave) {
+		this.isLeave = isLeave;
 	}
 }
 </pre>
