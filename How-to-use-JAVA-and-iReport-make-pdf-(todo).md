@@ -16,7 +16,7 @@ JasperReport是一個用Java開發的開源的程式庫，使用者能夠透過�
 
 
 ### Java Bean準備
-<pre>
+<pre hight = '30'>
 import java.math.BigDecimal;
 
 /** 公司資料(物件) */
