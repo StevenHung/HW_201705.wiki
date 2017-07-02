@@ -15,6 +15,8 @@ JasperReport是一個用Java開發的開源的程式庫，使用者能夠透過�
 ### JasperReport 生命週期
 
 
+### jrxml準備
+
 ### Java Bean準備
 <pre hight = '30'>
 import java.math.BigDecimal;
@@ -297,4 +299,4 @@ public class TestJasperReport {
 </pre>
 
 ### 結果呈現
-![](https://raw.githubusercontent.com/StevenHung/HW_20170503/master/img/iReport_Connections4.png)
+![](https://github.com/StevenHung/HW_201705/blob/master/img/showReport_1.png)
