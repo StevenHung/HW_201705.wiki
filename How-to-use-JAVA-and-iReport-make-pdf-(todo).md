@@ -295,3 +295,6 @@ public class TestJasperReport {
 	}
 }
 </pre>
+
+### 結果呈現
+![](https://raw.githubusercontent.com/StevenHung/HW_20170503/master/img/iReport_Connections4.png)
