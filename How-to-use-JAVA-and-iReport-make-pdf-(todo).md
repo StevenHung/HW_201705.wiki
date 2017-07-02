@@ -16,6 +16,7 @@ JasperReport是一個用Java開發的開源的程式庫，使用者能夠透過�
 
 
 ### jrxml準備
+https://github.com/StevenHung/HW_201705/blob/master/iReportSrc/report2.jrxml
 
 ### Java Bean準備
 <pre hight = '30'>
