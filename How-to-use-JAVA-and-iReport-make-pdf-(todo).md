@@ -23,17 +23,11 @@ import java.math.BigDecimal;
 public class Company {
 	
 	private BigDecimal companyId;
-	
 	private String company;
-	
 	private String uniformNo;
-	
 	private String address;
-	
 	private String telephone;
-	
 	private String fax;
-	
 	
 	public Company(BigDecimal companyId, String company, String uniformNo, String address, String telephone, String fax) {
 		super();
