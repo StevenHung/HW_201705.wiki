@@ -1,7 +1,7 @@
 ## JasperReport 簡介
 JasperReport是一個用Java開發的開源的程式庫，使用者能夠透過它，利用Java語言來開發具有報表功能的程式。
 
-### 基本物件
+## 基本物件
 * #### jrxml：report樣式定義檔
   可透過iReport設計產生。
 * #### JasperDesign : report樣式定義物件
@@ -12,13 +12,13 @@ JasperReport是一個用Java開發的開源的程式庫，使用者能夠透過�
 * #### JasperPrint : 放入資料後準備進行輸出的物件
   利用JasperFillManager.fillReport, 將report物件與相關動態參數讀入。
 
-### JasperReport 生命週期
+## JasperReport 生命週期
 ![](https://github.com/StevenHung/HW_201705/blob/master/img/iReportObjectLifeCycle.png)
 
-### jrxml準備
+## jrxml準備
 載點： https://github.com/StevenHung/HW_201705/blob/master/iReportSrc/report2.jrxml
 
-### Java Bean準備
+## Java Bean準備
 <pre hight = '30'>
 import java.math.BigDecimal;
 
@@ -184,7 +184,7 @@ public class Employee {
 }
 </pre>
 
-### 程式主流程
+## 程式主流程
 <pre>import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -299,5 +299,5 @@ public class TestJasperReport {
 }
 </pre>
 
-### 結果呈現
+## 結果呈現
 ![](https://github.com/StevenHung/HW_201705/blob/master/img/showReport_1.png)
